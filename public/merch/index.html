@@ -598,11 +598,11 @@ html.lock{overflow:hidden}
 <script>
 /* ===== Ubah di sini sebelum halaman tayang ===== */
 const CONFIG={
-  endpoint:"",                               // URL Web App Apps Script (berakhiran /exec). Kosong = mode mockup dengan data contoh.
+  endpoint:"https://script.google.com/macros/s/AKfycbxfkQSRgtXhj7WK6sDqjgI3vNSngbX4Lnw1iI0nREZsM9QYBwe_3hPQtsXM3wLP6RKR/exec",                               // URL Web App Apps Script (berakhiran /exec). Kosong = mode mockup dengan data contoh.
   ongkirUrl:"/api/ongkir",                   // route Next.js yang sama dengan halaman kalender
   kecamatanUrl:"/kal27/kecamatan.json",
   qrisImg:"/kal27/img/qris.png",
-  simulasiOngkir:true,                       // true hanya untuk mockup: ongkir dibuat-buat bila /api/ongkir tidak bisa dihubungi
+  simulasiOngkir:false,                       // true hanya untuk mockup: ongkir dibuat-buat bila /api/ongkir tidak bisa dihubungi
   waktuProses:"[isi waktu proses, misalnya 1–3 hari kerja] setelah pembayaran dicocokkan admin",
   kebijakanTukar:"[isi kebijakan tukar ukuran dan retur]",
   batasTungguMs:45000                        // batas menunggu jawaban Apps Script saat menyimpan pesanan
