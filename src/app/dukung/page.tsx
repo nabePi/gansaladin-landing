@@ -66,9 +66,7 @@ export default function DukungPage() {
                 ))}
               </div>
               <a
-                href="https://gensaberilmu.com"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/merch"
                 className="flex w-fit items-center gap-2 bg-white px-8 py-3.5 text-[15px] font-bold text-maroon hover:bg-beige"
               >
                 Kunjungi Store <IconArrow />

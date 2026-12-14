@@ -142,7 +142,10 @@ section.block{padding:52px 0}
 .flip .front img.real{width:100%;height:76%;aspect-ratio:auto;border-radius:10px;object-fit:contain}
 .flip .front:has(img.real){background:#F6F2ED}
 .flip .front b{font-size:14px;text-align:center;line-height:1.25}
-.flip .back{background:var(--maroon);color:#fff;padding:16px;gap:8px;font-size:14px;line-height:1.5;opacity:0;transform:scale(.96);pointer-events:none}
+.flip .back{background:var(--maroon);color:#fff;padding:16px;gap:8px;font-size:14px;line-height:1.5;opacity:0;transform:scale(.96);pointer-events:none;justify-content:flex-start}
+/* kartu memanjang mengikuti teks saat dibalik, supaya naskah tidak terpotong */
+.pins{align-items:start}.flip{aspect-ratio:auto}.flip .in{display:grid;min-height:0}.flip .front{position:relative;grid-area:1/1;aspect-ratio:1/1.1}.flip[aria-pressed="true"] .back{position:relative;grid-area:1/1;min-height:100%}.flip[aria-pressed="true"] .front{position:absolute}
+@media (max-width:560px){.flip .back{padding:12px;font-size:13px;line-height:1.45}.flip .back b{font-size:15px}}
 .flip .back b{font-family:var(--f-display);font-size:17px;color:var(--gold-l)}
 .flip[aria-pressed="true"] .front{opacity:0;transform:scale(.96)}
 .flip[aria-pressed="true"] .back{opacity:1;transform:none}
@@ -604,42 +607,42 @@ const CONFIG={
   qrisImg:"/kal27/img/qris.png",
   simulasiOngkir:false,                       // true hanya untuk mockup: ongkir dibuat-buat bila /api/ongkir tidak bisa dihubungi
   waktuProses:"[isi waktu proses, misalnya 1–3 hari kerja] setelah pembayaran dicocokkan admin",
-  kebijakanTukar:"[isi kebijakan tukar ukuran dan retur]",
+  kebijakanTukar:"Barang rusak, cacat produksi, atau salah kirim kami ganti tanpa biaya, termasuk ongkirnya. Laporkan ke admin WhatsApp paling lambat 2 × 24 jam setelah paket diterima, dengan video membuka paket tanpa jeda. Tukar ukuran polo bisa satu kali dalam 3 hari setelah paket diterima, selama polo belum dipakai atau dicuci, label masih terpasang, dan ukuran penggantinya ada; ongkir pengiriman balik dan pengiriman ulang ditanggung pembeli. Paket yang hilang atau rusak di perjalanan kami urus langsung dengan Lion Parcel. Di luar itu, barang tidak bisa dikembalikan karena berubah pikiran. Kalau barang pengganti tidak tersedia, dana barang dikembalikan ke rekeningmu paling lambat 7 hari kerja.",
   batasTungguMs:45000                        // batas menunggu jawaban Apps Script saat menyimpan pesanan
 };
 /* ================================================ */
 
 /* Data contoh untuk mode mockup. Sama dengan isi awal Sheet. */
 const CONTOH={ok:true,buka:true,atur:{kemasanG:100,maksQty:10,batasJam:24,adminWA:"6281944233210",rekening:"7332610133",lokasiAmbil:"[isi alamat dan jam ambil sendiri]"},produk:[
- {id:"KAL27",nama:"Kalender Meja 2027 \u201cSatu Kota, Dua Belas Kisah\u201d",kategori:"Pajang",deskripsi:"12 kartu bulanan A5 landscape di atas dudukan kayu 10 cm. Tumpuk kartunya, panorama Baitul Maqdis jadi utuh.",kisah:"Naskah menunggu verifikasi.",foto:"/merch/img/kalender-cover.jpg",fotoLain:["/merch/img/kalender-januari.jpg"],labelVarian:"Varian",varian:[{sku:"KAL27-STD",nama:"Standar",harga:125000,stok:50,beratG:450}]},
- {id:"TMB500",nama:"Tumbler GenSa 500 ml",kategori:"Pakai",deskripsi:"Botol minum 500 ml warna merah dengan logo dan tulisan GenSa Generasi Shalahuddin.",kisah:"Naskah menunggu verifikasi.",foto:"/merch/img/tumbler-gensa-500.jpg",fotoLain:[],labelVarian:"Varian",varian:[{sku:"TMB500-STD",nama:"Standar",harga:95000,stok:30,beratG:400}]},
- {id:"TOP",nama:"Topi Snapback GenSa",kategori:"Pakai",deskripsi:"Snapback dengan logo GenSa bordir di depan. Tiga warna: cream, hitam dengan visor motif kefiyeh, dan maroon.",kisah:"Naskah menunggu verifikasi.",foto:"/merch/img/topi-maroon.jpg",fotoLain:[],labelVarian:"Warna",varian:[{sku:"TOP-HTM",nama:"Hitam",harga:125000,stok:20,beratG:900,foto:"/merch/img/topi-hitam.jpg"},{sku:"TOP-MRN",nama:"Maroon",harga:125000,stok:2,beratG:900,foto:"/merch/img/topi-maroon.jpg"},{sku:"TOP-CRM",nama:"Cream",harga:125000,stok:20,beratG:900,foto:"/merch/img/topi-cream.jpg"}]},
- {id:"POLO",nama:"Polo Shirt GenSa",kategori:"Pakai",deskripsi:"Polo merah dengan logo GenSa putih di dada kiri.",kisah:"Naskah menunggu verifikasi.",foto:"/merch/img/polo-merah.jpg",fotoLain:[],labelVarian:"Ukuran",varian:[{sku:"POLO-MRN-S",nama:"S",harga:85000,stok:8,beratG:375},{sku:"POLO-MRN-M",nama:"M",harga:85000,stok:12,beratG:375},{sku:"POLO-MRN-L",nama:"L",harga:85000,stok:12,beratG:375},{sku:"POLO-MRN-XL",nama:"XL",harga:85000,stok:0,beratG:375},{sku:"POLO-MRN-XXL",nama:"XXL",harga:85000,stok:6,beratG:375}]},
- {id:"TOTE",nama:"Tote Bag Al-Quds Lana",kategori:"Pakai",deskripsi:"Tote bag hitam 45 × 30 cm dengan ilustrasi kompleks Masjid Al-Aqsa dan tulisan القدس لنا (Al-Quds milik kita).",kisah:"Naskah menunggu verifikasi.",foto:"/merch/img/tote-alquds.jpg",fotoLain:[],labelVarian:"Warna",varian:[{sku:"TOTE-STD",nama:"Hitam",harga:95000,stok:30,beratG:200}]},
- {id:"MPS",nama:"Mini Poster Unlock Your 'Izzah",kategori:"Pajang",deskripsi:"Mini poster A5 (14,8 × 21 cm) bergambar para hero 'izzah. Ilustrasi oleh Regu Kancil. Dijual tanpa bingkai.",kisah:"Naskah menunggu verifikasi.",foto:"/merch/img/mini-poster-izzah.jpg",fotoLain:[],labelVarian:"Varian",varian:[{sku:"MPS-UYI",nama:"Standar",harga:25000,stok:30,beratG:80}]},
- {id:"PST20",nama:"Mini Poster \u201cTelah Diberkahi\u201d 20 × 20 cm",kategori:"Pajang",deskripsi:"Kutipan QS. Al-Isra' ayat 1 dengan siluet Baitul Maqdis. Ukuran 20 × 20 cm, sudah dengan bingkai.",kisah:"Naskah menunggu verifikasi.",foto:"/merch/img/poster-diberkahi.jpg",fotoLain:[],labelVarian:"Varian",varian:[{sku:"PST20-STD",nama:"Standar",harga:75000,stok:20,beratG:600}]},
- {id:"KEY",nama:"Key Chain",kategori:"Koleksi",deskripsi:"Deskripsi contoh: bahan dan ukuran.",kisah:"Naskah menunggu verifikasi.",foto:"",fotoLain:[],labelVarian:"Desain",varian:[{sku:"KEY-A",nama:"Desain A",harga:20000,stok:40,beratG:30},{sku:"KEY-B",nama:"Desain B",harga:20000,stok:40,beratG:30}]},
- {id:"PIN",nama:"Pin Magnet",kategori:"Koleksi",deskripsi:"Pin magnet 3,5 cm, dijual satuan. Empat desain: Itqan, I'm Salahuddin, Learn History Repeat Victory, dan Ribath.",kisah:"Naskah menunggu verifikasi.",foto:"/merch/img/pin-semua.jpg",fotoLain:[],labelVarian:"Desain",varian:[{sku:"PIN-LHRV",nama:"Learn History Repeat Victory",harga:35000,stok:40,beratG:20,foto:"/merch/img/pin-lhrv.jpg"},{sku:"PIN-ITQ",nama:"Itqan",harga:35000,stok:40,beratG:20,foto:"/merch/img/pin-itqan.jpg"},{sku:"PIN-RBT",nama:"Ribath",harga:35000,stok:40,beratG:20,foto:"/merch/img/pin-ribath.jpg"},{sku:"PIN-ISLH",nama:"I'm Salahuddin",harga:35000,stok:40,beratG:20,foto:"/merch/img/pin-salahuddin.jpg"}]}
+ {id:"KAL27",nama:"Kalender Meja 2027 \u201cSatu Kota, Dua Belas Kisah\u201d",kategori:"Pajang",deskripsi:"12 kartu bulanan A5 landscape di atas dudukan kayu 10 cm. Tumpuk kartunya, panorama Baitul Maqdis jadi utuh.",kisah:"Dua belas kisah dari satu kota: Baitul Maqdis. Setiap kartu membawa satu nilai, satu renungan, satu pertanyaan untuk dijawab, dan satu fakta menarik. Saat dua belas kartunya ditumpuk, potongan ilustrasinya menyatu menjadi satu panorama kota.",foto:"/merch/img/kalender-cover.jpg",fotoLain:["/merch/img/kalender-januari.jpg"],labelVarian:"Varian",varian:[{sku:"KAL27-STD",nama:"Standar",harga:125000,stok:50,beratG:450}]},
+ {id:"TMB500",nama:"Tumbler GenSa 500 ml",kategori:"Pakai",deskripsi:"Botol minum 500 ml warna merah dengan logo dan tulisan GenSa Generasi Shalahuddin.",kisah:"Nama GenSa berasal dari Generasi Salahuddin. Menurut Dr. Majid Irsan al-Kilani dalam Hakadza Zhahara Jil Shalahuddin, pembebasan Baitul Maqdis tahun 1187 M lahir dari generasi yang dididik madrasah-madrasah reformis selama puluhan tahun sebelumnya. Botol ini mengingatkan bahwa generasi seperti itu dibentuk lewat kebiasaan kecil yang dijaga setiap hari.",foto:"/merch/img/tumbler-gensa-500.jpg",fotoLain:[],labelVarian:"Varian",varian:[{sku:"TMB500-STD",nama:"Standar",harga:95000,stok:30,beratG:400}]},
+ {id:"TOP",nama:"Topi Snapback GenSa",kategori:"Pakai",deskripsi:"Snapback dengan logo GenSa bordir di depan. Tiga warna: cream, hitam dengan visor motif kefiyeh, dan maroon.",kisah:"Nama GenSa berasal dari Generasi Salahuddin, generasi yang menurut Dr. Majid Irsan al-Kilani dibentuk lewat pendidikan selama puluhan tahun sebelum Baitul Maqdis dibebaskan pada 1187 M. Pada warna hitam, visornya bermotif kefiyeh, kain yang menjadi simbol identitas dan keteguhan rakyat Palestina.",foto:"/merch/img/topi-maroon.jpg",fotoLain:[],labelVarian:"Warna",varian:[{sku:"TOP-HTM",nama:"Hitam",harga:125000,stok:20,beratG:900,foto:"/merch/img/topi-hitam.jpg"},{sku:"TOP-MRN",nama:"Maroon",harga:125000,stok:2,beratG:900,foto:"/merch/img/topi-maroon.jpg"},{sku:"TOP-CRM",nama:"Cream",harga:125000,stok:20,beratG:900,foto:"/merch/img/topi-cream.jpg"}]},
+ {id:"POLO",nama:"Polo Shirt GenSa",kategori:"Pakai",deskripsi:"Polo merah dengan logo GenSa putih di dada kiri.",kisah:"Nama GenSa berasal dari Generasi Salahuddin. Menurut Dr. Majid Irsan al-Kilani, generasi yang membebaskan Baitul Maqdis pada 1187 M lahir dari madrasah-madrasah yang membenahi ilmu dan akhlak selama puluhan tahun. Logo di dada kiri ini menandai pemakainya sebagai bagian dari ikhtiar menumbuhkan generasi itu kembali.",foto:"/merch/img/polo-merah.jpg",fotoLain:[],labelVarian:"Ukuran",varian:[{sku:"POLO-MRN-S",nama:"S",harga:85000,stok:8,beratG:375},{sku:"POLO-MRN-M",nama:"M",harga:85000,stok:12,beratG:375},{sku:"POLO-MRN-L",nama:"L",harga:85000,stok:12,beratG:375},{sku:"POLO-MRN-XL",nama:"XL",harga:85000,stok:0,beratG:375},{sku:"POLO-MRN-XXL",nama:"XXL",harga:85000,stok:6,beratG:375}]},
+ {id:"TOTE",nama:"Tote Bag Al-Quds Lana",kategori:"Pakai",deskripsi:"Tote bag hitam 45 × 30 cm dengan ilustrasi kompleks Masjid Al-Aqsa dan tulisan القدس لنا (Al-Quds milik kita).",kisah:"القدس لنا artinya “Al-Quds milik kita”. Ilustrasinya memetakan kompleks Masjid Al-Aqsa dari atas. Seluruh area di dalam pagarnya, sekitar 144.000 m², adalah Masjid Al-Aqsa, termasuk Qubbat as-Sakhrah yang berkubah emas dan Masjid Al-Qibli. Banyak orang mengira Al-Aqsa hanya satu bangunan.",foto:"/merch/img/tote-alquds.jpg",fotoLain:[],labelVarian:"Warna",varian:[{sku:"TOTE-STD",nama:"Hitam",harga:95000,stok:30,beratG:200}]},
+ {id:"MPS",nama:"Mini Poster Unlock Your 'Izzah",kategori:"Pajang",deskripsi:"Mini poster A5 (14,8 × 21 cm) bergambar para hero 'izzah. Ilustrasi oleh Regu Kancil. Dijual tanpa bingkai.",kisah:"’Izzah berarti kemuliaan dan harga diri. Al-Qur’an menegaskan bahwa ’izzah milik Allah, Rasul-Nya, dan orang-orang beriman (QS. Al-Munafiqun: 8). Poster ini mengumpulkan para pembela ’izzah dari berbagai zaman, dengan seorang pemuda masa kini berjalan paling depan. Ilustrasi oleh Regu Kancil.",foto:"/merch/img/mini-poster-izzah.jpg",fotoLain:[],labelVarian:"Varian",varian:[{sku:"MPS-UYI",nama:"Standar",harga:25000,stok:30,beratG:80}]},
+ {id:"PST20",nama:"Mini Poster \u201cTelah Diberkahi\u201d 20 × 20 cm",kategori:"Pajang",deskripsi:"Kutipan QS. Al-Isra' ayat 1 dengan siluet Baitul Maqdis. Ukuran 20 × 20 cm, sudah dengan bingkai.",kisah:"Kutipan ini diambil dari QS. Al-Isra’ ayat 1, tentang perjalanan Isra Nabi ﷺ dari Masjidil Haram ke Masjidil Aqsa yang “telah Kami berkahi sekelilingnya”. Siluetnya menampilkan Qubbat as-Sakhrah. Kubah emas itu hanya satu bagian dari kompleks Masjid Al-Aqsa, bukan keseluruhannya.",foto:"/merch/img/poster-diberkahi.jpg",fotoLain:[],labelVarian:"Varian",varian:[{sku:"PST20-STD",nama:"Standar",harga:75000,stok:20,beratG:600}]},
+ {id:"KEY",nama:"Key Chain",kategori:"Koleksi",deskripsi:"Deskripsi contoh: bahan dan ukuran.",kisah:"",foto:"",fotoLain:[],labelVarian:"Desain",varian:[{sku:"KEY-A",nama:"Desain A",harga:20000,stok:40,beratG:30},{sku:"KEY-B",nama:"Desain B",harga:20000,stok:40,beratG:30}]},
+ {id:"PIN",nama:"Pin Magnet",kategori:"Koleksi",deskripsi:"Pin magnet 3,5 cm, dijual satuan. Empat desain: Itqan, I'm Salahuddin, Learn History Repeat Victory, dan Ribath.",kisah:"Empat pin, empat pengingat: Itqan untuk kerja yang tuntas, Ribath untuk setia di pos, I’m Salahuddin untuk generasi yang dibentuk lewat ilmu, dan Learn History Repeat Victory, semboyan GenSa. Makna lengkap tiap desain ada di bagian Kisah di balik desain.",foto:"/merch/img/pin-semua.jpg",fotoLain:[],labelVarian:"Desain",varian:[{sku:"PIN-LHRV",nama:"Learn History Repeat Victory",harga:35000,stok:40,beratG:20,foto:"/merch/img/pin-lhrv.jpg"},{sku:"PIN-ITQ",nama:"Itqan",harga:35000,stok:40,beratG:20,foto:"/merch/img/pin-itqan.jpg"},{sku:"PIN-RBT",nama:"Ribath",harga:35000,stok:40,beratG:20,foto:"/merch/img/pin-ribath.jpg"},{sku:"PIN-ISLH",nama:"I'm Salahuddin",harga:35000,stok:40,beratG:20,foto:"/merch/img/pin-salahuddin.jpg"}]}
 ]};
 
 /* Naskah bagian "Kisah di balik desain". Ganti teks setelah diverifikasi. Posisi titik dalam persen dari lebar/tinggi gambar. */
 const KISAH={
   pin:[
-    {sku:"PIN-LHRV",judul:"Learn History Repeat Victory",teks:"Naskah menunggu verifikasi."},
-    {sku:"PIN-ITQ",judul:"Itqan",teks:"Naskah menunggu verifikasi."},
-    {sku:"PIN-RBT",judul:"Ribath",teks:"Naskah menunggu verifikasi."},
-    {sku:"PIN-ISLH",judul:"I'm Salahuddin",teks:"Naskah menunggu verifikasi."}
+    {sku:"PIN-LHRV",judul:"Learn History Repeat Victory",teks:"Semboyan GenSa. Sejarah dipelajari bukan untuk bernostalgia, tetapi untuk mengenali pola: bagaimana sebuah generasi bangkit dan apa yang membuatnya menang."},
+    {sku:"PIN-ITQ",judul:"Itqan",teks:"Mengerjakan sesuatu dengan tuntas dan sungguh-sungguh. Nabi ﷺ bersabda bahwa Allah mencintai orang yang bekerja dengan itqan (HR. al-Baihaqi dalam Syu’ab al-Iman, dari Aisyah; dinilai hasan oleh al-Albani)."},
+    {sku:"PIN-RBT",judul:"Ribath",teks:"Hold your post. Ribath berarti berjaga di pos perbatasan, dari perintah wa rābiṭū dalam QS. Ali ’Imran ayat 200. Hari ini posmu bisa berupa ilmu, keluarga, atau amanah yang kamu jaga dengan setia."},
+    {sku:"PIN-ISLH",judul:"I'm Salahuddin",teks:"Salahuddin al-Ayyubi membebaskan Baitul Maqdis pada 1187 M (583 H). Menurut Majid Irsan al-Kilani, kemenangan itu lahir dari generasi yang ditempa madrasah-madrasah reformis selama puluhan tahun. Pin ini mengajakmu menjadi bagian dari generasi itu."}
   ],
   tumblerImg:"",
   tumbler:[
-    {x:50,y:50,judul:"Peta Palestina",teks:"Naskah menunggu verifikasi."},
-    {x:22,y:24,judul:"Jaring kefiyeh",teks:"Naskah menunggu verifikasi."},
-    {x:78,y:24,judul:"Qubbat as-Sakhrah",teks:"Naskah menunggu verifikasi."},
-    {x:18,y:62,judul:"Mimbar",teks:"Naskah menunggu verifikasi."},
-    {x:82,y:62,judul:"Kunci",teks:"Naskah menunggu verifikasi."},
-    {x:30,y:84,judul:"Kaktus",teks:"Naskah menunggu verifikasi."},
-    {x:70,y:84,judul:"Zaitun",teks:"Naskah menunggu verifikasi."},
-    {x:50,y:12,judul:"Yel-yel",ar:"بالروح بالدم نفديك يا أقصى",teks:"Naskah menunggu verifikasi."}
+    {x:50,y:50,judul:"Peta Palestina",teks:"Pusat desain: tanah tempat Baitul Maqdis berada, yang sekelilingnya disebut diberkahi dalam QS. Al-Isra’ ayat 1."},
+    {x:22,y:24,judul:"Jaring kefiyeh",teks:"Motif jaring pada kefiyeh, kain yang menjadi simbol identitas rakyat Palestina. Motif ini sering dibaca sebagai jaring nelayan, tanda kedekatan Palestina dengan laut."},
+    {x:78,y:24,judul:"Qubbat as-Sakhrah",teks:"Kubah emas yang dibangun pada masa Khalifah Abdul Malik bin Marwan dan selesai sekitar 691–692 M. Bangunan ini berada di dalam kompleks Masjid Al-Aqsa."},
+    {x:18,y:62,judul:"Mimbar",teks:"Mimbar Nuruddin, dipesan Nuruddin Zanki untuk Masjid Al-Aqsa sebelum kota itu dibebaskan. Salahuddin memasangnya setelah pembebasan tahun 1187 M. Mimbar aslinya terbakar pada 1969, dan replikanya dipasang kembali pada 2007."},
+    {x:82,y:62,judul:"Kunci",teks:"Kunci rumah yang dibawa pengungsi Palestina sejak 1948. Banyak keluarga masih menyimpannya sebagai tanda hak untuk pulang."},
+    {x:30,y:84,judul:"Kaktus",teks:"Dalam bahasa Arab, kaktus disebut ṣabr, sama bunyinya dengan kata sabar. Tanaman yang tahan di tanah kering ini menjadi simbol keteguhan rakyat Palestina."},
+    {x:70,y:84,judul:"Zaitun",teks:"Pohon yang bisa hidup ratusan tahun dan menjadi lambang keterikatan rakyat Palestina pada tanahnya. Allah bersumpah dengan tin dan zaitun di awal QS. At-Tin; sebagian mufasir memahami zaitun di ayat itu sebagai isyarat pada negeri Baitul Maqdis."},
+    {x:50,y:12,judul:"Yel-yel",ar:"بالروح بالدم نفديك يا أقصى",teks:"“Dengan jiwa dan darah, kami tebus engkau, wahai Aqsa.” Seruan solidaritas yang lazim digaungkan dalam aksi bela Al-Aqsa."}
   ],
   ukuranPolo:[["S","–","–"],["M","–","–"],["L","–","–"],["XL","–","–"],["XXL","–","–"]]
 };
@@ -677,10 +680,13 @@ function inCart(sku){const c=cart.find(x=>x.sku===sku);return c?c.qty:0}
 /* ---------- muat katalog ---------- */
 function kerangka(){$("grid").innerHTML=Array.from({length:8},()=>'<div class="card skel" aria-hidden="true"><div class="img"></div><div class="body"><span class="ln" style="width:40%"></span><span class="ln" style="width:85%"></span><span class="ln" style="width:55%;margin-top:18px"></span></div></div>').join("");$("grid").setAttribute("aria-busy","true")}
 async function ambil(url,opt,ms){const ac=new AbortController();const t=setTimeout(()=>ac.abort(),ms);try{const r=await fetch(url,Object.assign({},opt,{signal:ac.signal}));return await r.json()}finally{clearTimeout(t)}}
+// Sheet menyimpan URL foto lengkap ke situs live; dibuat relatif supaya foto diambil dari deploy yang sedang dibuka (lokal/preview).
+function fotoLokal(u){return typeof u==="string"?u.replace(/^https?:\/\/(www\.)?gensaladin\.id(?=\/merch\/)/,""):u}
+function rapikanFoto(k){k.produk.forEach(p=>{p.foto=fotoLokal(p.foto);if(p.fotoLain)p.fotoLain=p.fotoLain.map(fotoLokal);p.varian.forEach(v=>{v.foto=fotoLokal(v.foto)})});return k}
 async function muatKatalog(){
   if(!CONFIG.endpoint){KAT=JSON.parse(JSON.stringify(CONTOH));$("draft").hidden=false;return}
   kerangka();
-  try{const j=await ambil(CONFIG.endpoint+"?type=katalog",{},20000);if(!j.ok)throw 0;KAT=j}
+  try{const j=await ambil(CONFIG.endpoint+"?type=katalog",{},20000);if(!j.ok)throw 0;KAT=rapikanFoto(j)}
   catch(e){KAT={ok:false,buka:true,atur:CONTOH.atur,produk:[]}}
   $("grid").removeAttribute("aria-busy");
 }
