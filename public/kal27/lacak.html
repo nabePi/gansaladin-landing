@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cek Pesanan · Satu Kota, Dua Belas Kisah</title>
+<meta name="description" content="Cek status pesanan kalender meja 2027 Satu Kota, Dua Belas Kisah. Cari dengan nama, kode pesanan, atau 4 digit terakhir WhatsApp.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Cek Pesanan Kalender 2027">
+<meta property="og:description" content="Lihat status pesanan dan nomor resi kalender Satu Kota, Dua Belas Kisah.">
+<meta property="og:image" content="https://www.gensaladin.id/kal27/img/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Nunito:wght@500;600;700;800&display=swap">
+<style>
+/* Halaman cek pesanan: satu kolom sempit, satu kotak cari, hasil berupa kartu dengan garis waktu. Identitas sama dengan halaman pemesanan. */
+:root{
+  color-scheme:light;
+  --paper:#FBF6EC; --card:#FFFDF8; --cream:#F6EEDC; --ink:#3A2E2A; --ink-soft:#6B5A52;
+  --terra:#C8694A; --terra-deep:#A9523A; --sage:#9DB38A; --sage-deep:#5F7A4C; --blue:#7FA3B8; --blue-deep:#4E7287;
+  --line:#E6DAC4; --gold:#D9A441;
+  --f-display:"Fraunces","Georgia",serif;
+  --f-body:"Nunito","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+.wrap{max-width:640px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);font-weight:650;line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--blue-deep)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--terra-deep)}
+.muted{color:var(--ink-soft)}
+
+/* kepala */
+.demo{background:var(--ink);color:var(--cream);font-size:13px;text-align:center;padding:7px 12px;border-radius:0 0 12px 12px;margin:0 auto 4px}
+.demo b{color:var(--gold)}
+header{padding-block:26px 18px;display:flex;flex-direction:column;gap:10px}
+header h1{font-size:clamp(34px,8vw,48px);color:var(--terra)}
+header .sub{font-size:16.5px;color:var(--ink-soft)}
+.pano{border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--cream);margin-top:6px}
+.pano img{display:block;width:100%;height:auto;aspect-ratio:992/246}
+
+/* kotak cari */
+form{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:5px 5px 0 var(--sage)}
+form label{font-weight:800;font-size:15px}
+.row{display:flex;gap:10px}
+input[type=search]{flex:1;min-width:0;border:1.5px solid var(--ink);background:var(--paper);border-radius:999px;padding:12px 18px;font-size:16px}
+input[type=search]::-webkit-search-cancel-button{cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 22px;font-weight:800;font-size:15.5px;border:2px solid var(--ink);background:var(--terra);color:#FFF8EF;text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn.ghost{background:var(--card);color:var(--ink)}
+.btn.sm{padding:8px 14px;font-size:14px;box-shadow:2px 2px 0 var(--ink)}
+.ways{display:flex;flex-wrap:wrap;gap:8px}
+.way{background:var(--cream);border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.way:hover{border-color:var(--ink)}
+.priv{font-size:12.5px;color:var(--ink-soft)}
+
+/* hasil */
+#out{display:flex;flex-direction:column;gap:16px;margin-top:22px}
+.info{background:var(--card);border:2px dashed var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.info h3{font-size:20px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.card.batal{opacity:.7;border-style:dashed}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.kode{font-family:var(--f-display);font-size:22px;color:var(--terra-deep);line-height:1}
+.nm{font-weight:800;font-size:17px;margin-top:6px}
+.meta{font-size:14px;color:var(--ink-soft)}
+.pill{flex:none;border:1.5px solid var(--ink);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800;background:var(--cream)}
+.pill.ok{background:var(--sage)}
+.pill.go{background:#E9D3A6}
+.pill.x{background:#E7E1D7;color:var(--ink-soft)}
+
+/* garis waktu */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0}
+.steps li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink-soft);padding-inline:2px}
+.steps li::before{content:"";position:absolute;top:13px;left:-50%;width:100%;height:3px;background:var(--line);z-index:0}
+.steps li:first-child::before{display:none}
+.steps li.done::before,.steps li.now::before{background:var(--sage-deep)}
+.dot{position:relative;z-index:1;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:13px;font-weight:800}
+.done .dot{background:var(--sage-deep);border-color:var(--sage-deep);color:#fff}
+.now .dot{background:var(--terra);border-color:var(--ink);color:#fff;box-shadow:0 0 0 4px rgba(200,105,74,.2)}
+.now{color:var(--ink)}
+.msg{background:var(--cream);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.msg b{color:var(--ink)}
+
+/* resi */
+.resi{border:1.5px solid var(--ink);border-radius:12px;overflow:hidden}
+.resi-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--paper);flex-wrap:wrap}
+.resi-h .lbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.resi-no{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:17px;font-weight:700;letter-spacing:.02em;color:var(--blue-deep);text-decoration:underline;text-underline-offset:3px;word-break:break-all;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.resi-act{display:flex;gap:8px;flex-wrap:wrap}
+.track{padding:12px 14px;border-top:1.5px dashed var(--line);display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
+.track .ic{flex:none;width:10px;height:10px;border-radius:50%;background:var(--terra);margin-top:7px;box-shadow:0 0 0 4px rgba(200,105,74,.18)}
+.track small{display:block;color:var(--ink-soft);font-size:13px}
+.foot-card{display:flex;justify-content:flex-end}
+
+/* skeleton */
+.sk{height:150px;border-radius:16px;border:2px solid var(--line);background:linear-gradient(90deg,var(--card) 0%,var(--cream) 50%,var(--card) 100%);background-size:200% 100%;animation:sk 1.2s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--cream);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+footer{border-top:2px dashed var(--line);padding-top:22px;margin-top:36px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--ink-soft)}
+footer b{color:var(--ink)}
+
+@media (max-width:480px){
+  .row{flex-direction:column}
+  .btn.cari{width:100%}
+  .steps li{font-size:11.5px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="demo" id="demo" hidden><b>Mode contoh.</b> Data di bawah hanya tiruan. Coba cari <b>Ria</b>, <b>KAL-012</b>, atau <b>1234</b>.</div>
+
+  <header>
+    <p class="eyebrow">Fund the Story · Kalender Meja 2027</p>
+    <h1>Cek pesananmu</h1>
+    <p class="sub">Lihat status pesanan <i>Satu Kota, Dua Belas Kisah</i> dan nomor resinya.</p>
+    <div class="pano"><img src="/kal27/img/panorama.jpg" alt="" width="992" height="246"></div>
+  </header>
+
+  <form id="f" autocomplete="off" novalidate>
+    <label for="q">Cari pesanan</label>
+    <div class="row">
+      <input type="search" id="q" name="q" inputmode="search" enterkeyhint="search" maxlength="60"
+        placeholder="Nama, KAL-012, atau 4 digit akhir WA" aria-describedby="qhint">
+      <button class="btn cari" id="go" type="submit">Cek status</button>
+    </div>
+    <div class="ways" id="qhint" aria-label="Contoh pencarian">
+      <button type="button" class="way" data-ex="Nama pemesan">Nama pemesan</button>
+      <button type="button" class="way" data-ex="KAL-">Kode pesanan</button>
+      <button type="button" class="way" data-ex="4 digit">4 digit akhir WhatsApp</button>
+    </div>
+    <p class="priv">Demi privasi, nama ditampilkan sebagian dan alamat tidak ditampilkan.</p>
+  </form>
+
+  <div id="out" aria-live="polite"></div>
+
+  <footer>
+    <p><b>2026 · Yayasan Saladin Peradaban Berilmu</b></p>
+    <p>Bagian dari Fund the Story, ikhtiar Yayasan Saladin Peradaban Berilmu (GenSa) untuk mendanai program dakwahnya.</p>
+    <p>Ada pertanyaan? <a id="adminLink" target="_blank" rel="noopener">Chat admin di WhatsApp</a></p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== Ubah di sini ===== */
+const CONFIG={
+  endpoint:"",                                  // URL Web App Apps Script "Cek Pesanan" (berakhiran /exec). Kosong = mode contoh
+  adminWA:"6281944233210",
+  lionUrl:"https://www.lionparcel.com/",        // halaman lacak Lion Parcel; ganti bila ada tautan langsung per resi
+  lionUrlResi:false                             // true bila lionUrl bisa diberi resi di ujungnya, mis. ".../track?q="
+};
+/* ======================== */
+
+const $=id=>document.getElementById(id);
+const out=$("out"), q=$("q"), go=$("go");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wa=(t)=>"https://wa.me/"+CONFIG.adminWA+"?text="+encodeURIComponent(t);
+$("adminLink").href=wa("Assalamu'alaikum admin, saya mau tanya soal pesanan kalender 2027.");
+
+/* --- contoh data untuk mode contoh --- */
+const MOCK=[
+ {kode:"KAL-012",nama:"Ri• Ap•••••",penerima:"",jumlah:2,cara:"kirim",kota:"Kota Bekasi",status:"dikirim",tanggal:"28 Nov 2026",resi:"88LP1764084629944",
+  lacak:{teks:"Paket sedang diantar kurir ke alamat penerima",lokasi:"Bekasi",waktu:"16 Des 2026, 08.10",diterima:false}},
+ {kode:"KAL-020",nama:"Ri•• Sa••••",penerima:"Bu T••••",jumlah:1,cara:"kirim",kota:"Kota Bandung",status:"dikirim",tanggal:"29 Nov 2026",resi:"88LP1764084620001",lacak:null},
+ {kode:"KAL-041",nama:"Rin•• J",penerima:"",jumlah:1,cara:"ibf",kota:"",status:"dibayar",tanggal:"1 Des 2026",resi:""},
+ {kode:"KAL-065",nama:"Ri•••• H•••",penerima:"",jumlah:3,cara:"kirim",kota:"Kab. Bogor",status:"baru",tanggal:"10 Des 2026",resi:""}
+];
+function mockCari(s){
+  s=s.trim().toLowerCase();
+  let m=s.match(/^kal[\s\-_]*0*(\d{1,4})$/)||s.match(/^(\d{1,3})$/);
+  if(m) return {ok:true,tipe:"kode",hasil:MOCK.filter(o=>+o.kode.slice(4)===+m[1])};
+  if(/^\d{4}$/.test(s)) return {ok:true,tipe:"wa",hasil:s==="1234"?[MOCK[0]]:[]};
+  if(s.replace(/[^a-z]/g,"").length<3) return {ok:false,pesan:"Ketik nama (minimal 3 huruf), kode pesanan (KAL-012), atau 4 digit terakhir WhatsApp."};
+  if(s==="ri"||s.startsWith("ri")) return {ok:true,tipe:"nama",hasil:MOCK.slice(0,4)};
+  return {ok:true,tipe:"nama",hasil:[]};
+}
+
+/* --- teks status --- */
+const LABEL={baru:["Menunggu pembayaran",""],dibayar:["Sedang dikemas","go"],dikirim:["Dalam pengiriman","go"],diambil:["Sudah diambil","ok"],batal:["Dibatalkan","x"]};
+function langkah(o){
+  if(o.cara==="ibf") return ["Pesanan masuk","Pembayaran diterima","Diambil di IBF"];
+  return ["Pesanan masuk","Pembayaran diterima","Dikirim","Diterima"];
+}
+function posisi(o){
+  const diterima=o.lacak&&o.lacak.diterima;
+  if(o.cara==="ibf") return {baru:0,dibayar:1,diambil:2,dikirim:1}[o.status]??0;
+  if(o.status==="dikirim") return diterima?3:2;
+  return {baru:0,dibayar:1,diambil:3}[o.status]??0;
+}
+function pesan(o){
+  if(o.status==="batal") return "Pesanan ini dibatalkan. Hubungi admin bila ada pertanyaan.";
+  if(o.cara==="ibf"){
+    if(o.status==="diambil") return "Kalender sudah diambil di stan IBF. Selamat menikmati dua belas kisahnya.";
+    if(o.status==="baru") return "Kami belum menerima konfirmasi pembayaran. Kalau sudah transfer, kirim bukti ke admin ya.";
+    return "<b>Pameran IBF sudah selesai</b> dan pesanan ini belum diambil. Hubungi admin untuk mengatur pengiriman.";
+  }
+  if(o.status==="baru") return "Kami belum menerima konfirmasi pembayaran. Kalau sudah transfer, kirim bukti ke admin supaya pesananmu segera diproses.";
+  if(o.status==="dibayar") return "Pembayaran sudah kami terima. Kalendermu sedang dikemas dan nomor resi akan muncul di sini setelah paket diserahkan ke kurir.";
+  if(o.status==="dikirim"&&o.lacak&&o.lacak.diterima) return "Paket sudah diterima. Semoga setiap kisahnya menemani tahunmu.";
+  if(o.status==="dikirim") return "Paketmu sudah diserahkan ke Lion Parcel. Klik nomor resi untuk melihat perjalanannya.";
+  return "";
+}
+
+/* --- render --- */
+function kartu(o){
+  const st=(o.cara==="ibf"&&o.status==="dibayar")?["Belum diambil","go"]:(LABEL[o.status]||LABEL.baru), L=langkah(o), p=posisi(o);
+  const steps=L.map((t,i)=>{
+    const c=o.status==="batal"?"":(i<p?"done":i===p?"now":"");
+    return `<li class="${c}"${i===p?' aria-current="step"':""}><span class="dot">${i<p&&o.status!=="batal"?"✓":i+1}</span>${esc(t)}</li>`;
+  }).join("");
+  const sub=[o.jumlah+" kalender", o.cara==="ibf"?"Ambil di IBF":(o.kota?"Kirim ke "+o.kota:"Dikirim"), o.tanggal?"Dipesan "+o.tanggal:""].filter(Boolean).map(esc).join(" · ");
+  let resi="";
+  if(o.resi){
+    const tr=o.lacak?`<div class="track"><span class="ic" aria-hidden="true"></span><div><b>${esc(o.lacak.teks)}</b><small>${esc([o.lacak.lokasi,o.lacak.waktu].filter(Boolean).join(" · "))}</small></div></div>`:"";
+    resi=`<div class="resi">
+      <div class="resi-h"><div><div class="lbl">Nomor resi Lion Parcel</div>
+        <button type="button" class="resi-no" data-lacak="${esc(o.resi)}" title="Buka pelacakan Lion Parcel">${esc(o.resi)}</button></div>
+        <div class="resi-act"><button type="button" class="btn ghost sm" data-salin="${esc(o.resi)}">Salin</button>
+        <button type="button" class="btn sm" data-lacak="${esc(o.resi)}">Lacak ↗</button></div></div>${tr}</div>`;
+  }
+  const butuhAdmin=o.status==="baru"||(o.cara==="ibf"&&o.status==="dibayar")||o.status==="batal";
+  return `<article class="card${o.status==="batal"?" batal":""}">
+    <div class="top"><div><div class="kode">${esc(o.kode)}</div>
+      <div class="nm">${esc(o.nama)}${o.penerima?` <span class="meta">untuk ${esc(o.penerima)}</span>`:""}</div>
+      <div class="meta">${sub}</div></div>
+      <span class="pill ${st[1]}">${esc(st[0])}</span></div>
+    ${o.status!=="batal"?`<ol class="steps" style="--n:${L.length}" aria-label="Tahap pesanan">${steps}</ol>`:""}
+    <p class="msg">${pesan(o)}</p>
+    ${resi}
+    <div class="foot-card"><a class="btn ${butuhAdmin?"":"ghost "}sm" target="_blank" rel="noopener" href="${esc(wa("Assalamu'alaikum admin, saya mau tanya pesanan "+o.kode+"."))}">${butuhAdmin?"Hubungi admin":"Tanya admin"}</a></div>
+  </article>`;
+}
+function info(judul,isi){out.innerHTML=`<div class="info"><h3>${judul}</h3><p class="muted">${isi}</p></div>`}
+function tampil(r,s){
+  if(!r||!r.ok){info("Belum bisa dicari",esc(r&&r.pesan||"Coba lagi sebentar lagi."));return}
+  if(r.terlalu){info("Hasilnya terlalu banyak",`Ada ${r.jumlahHasil} pesanan yang cocok dengan “${esc(s)}”. Coba ketik nama lengkap, atau pakai kode pesanan dari pesan konfirmasi.`);return}
+  if(!r.hasil.length){
+    const saran=r.tipe==="kode"?"Periksa lagi kodenya. Kode ada di pesan konfirmasi WhatsApp atau email, formatnya KAL- diikuti angka.":
+      r.tipe==="wa"?"Pastikan 4 digit itu dari nomor WhatsApp yang dipakai saat memesan, atau coba cari dengan nama.":
+      "Coba ejaan lain, nama depan saja, atau pakai kode pesanan.";
+    info("Pesanan tidak ditemukan",saran+` Masih belum ketemu? <a target="_blank" rel="noopener" href="${esc(wa("Assalamu'alaikum admin, saya tidak menemukan pesanan saya di halaman cek pesanan. Nama saya: "))}">Chat admin</a>.`);return}
+  const ket=r.hasil.length>1?`<p class="muted" style="font-size:14px">${r.hasil.length} pesanan ditemukan. Cari kode pesananmu di bawah.</p>`:"";
+  out.innerHTML=ket+r.hasil.map(kartu).join("");
+}
+
+async function cari(s){
+  s=s.trim(); if(!s){q.focus();return}
+  go.disabled=true; go.textContent="Mencari…";
+  out.innerHTML='<div class="sk" aria-label="Memuat"></div>';
+  const u=new URL(location.href); u.searchParams.set("q",s); history.replaceState(null,"",u);
+  try{
+    let r;
+    if(!CONFIG.endpoint){await new Promise(x=>setTimeout(x,450)); r=mockCari(s)}
+    else{
+      const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),15000);
+      const res=await fetch(CONFIG.endpoint+"?q="+encodeURIComponent(s),{signal:ctl.signal}); clearTimeout(t);
+      r=await res.json();
+    }
+    tampil(r,s);
+    const first=out.querySelector(".card,.info"); if(first&&window.innerWidth<700) first.scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(e){info("Koneksi terputus","Halaman belum bisa mengambil data. Periksa sinyal lalu coba lagi.")}
+  finally{go.disabled=false; go.textContent="Cek status"}
+}
+
+$("f").addEventListener("submit",e=>{e.preventDefault();cari(q.value)});
+document.querySelectorAll(".way").forEach(b=>b.addEventListener("click",()=>{
+  const ex=b.dataset.ex; q.value=ex==="KAL-"?"KAL-":""; q.placeholder=ex==="KAL-"?"KAL-012":ex==="4 digit"?"Contoh: 3210":"Contoh: Ria Apriani"; q.focus();
+}));
+
+let tt; function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600)}
+async function salin(v){try{await navigator.clipboard.writeText(v);return true}catch(e){
+  const a=document.createElement("textarea");a.value=v;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();
+  let ok=false;try{ok=document.execCommand("copy")}catch(_){}a.remove();return ok}}
+out.addEventListener("click",async e=>{
+  const s=e.target.closest("[data-salin]"), l=e.target.closest("[data-lacak]");
+  if(s){toast(await salin(s.dataset.salin)?"Nomor resi disalin":"Gagal menyalin, tekan lama nomornya")}
+  if(l){
+    const v=l.dataset.lacak;
+    if(CONFIG.lionUrlResi){window.open(CONFIG.lionUrl+encodeURIComponent(v),"_blank","noopener")}
+    else{const ok=await salin(v); window.open(CONFIG.lionUrl,"_blank","noopener"); toast(ok?"Resi disalin. Tempel di kolom Lacak Kiriman Lion Parcel":"Buka Lion Parcel lalu ketik nomor resinya")}
+  }
+});
+
+if(!CONFIG.endpoint) $("demo").hidden=false;
+const awal=new URLSearchParams(location.search).get("q");
+if(awal){q.value=awal; cari(awal)}
+</script>
+</body>
+</html>

@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       { source: "/l/kal27", destination: "/kal27/index.html" },
+      { source: "/l/kal27/lacak", destination: "/kal27/lacak.html" },
       { source: "/merch", destination: "/merch/index.html" },
     ];
   },
