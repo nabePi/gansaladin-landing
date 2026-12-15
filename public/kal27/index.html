@@ -58,12 +58,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .price s{color:var(--ink-soft);font-size:17px}
 .price .save{background:var(--sage);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800}
 .price .until{flex-basis:100%;font-size:14px;color:var(--ink-soft)}
-.price .quota{flex-basis:100%;max-width:420px;margin-top:4px}
-.price .quota-top{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:6px}
-.price .bar{height:12px;border:1.5px solid var(--ink);border-radius:999px;background:var(--cream);overflow:hidden}
-.price .bar span{display:block;height:100%;width:0;background:var(--sage-deep);border-radius:999px;transition:width .6s ease}
-.price .bar.low span{background:var(--terra)}
-@media (prefers-reduced-motion:reduce){.price .bar span{transition:none}}
 .cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 22px;font-weight:800;font-size:15.5px;border:2px solid var(--ink);background:var(--terra);color:#FFF8EF;text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
@@ -267,7 +261,7 @@ footer b{color:var(--ink)}
       <p class="sub">Kalender 2027 · Tadabbur Baitul Maqdis</p>
       <p class="tag">Dari tanah yang diberkahi, kita belajar tentang iman, keteguhan, dan harapan.</p>
       <div class="chips"><span class="chip">12 kartu A5 landscape</span><span class="chip">Dudukan kayu 10 cm</span><span class="chip">1 nilai, 1 renungan, 1 pertanyaan tiap bulan</span><span class="chip">Dikirim ke alamat Anda lewat Lion Parcel</span></div>
-      <div class="price" id="heroPrice"><span class="now" id="pNow"></span><s id="pNormal"></s><span class="save" id="pSave"></span><div class="quota" id="pQuota" hidden><div class="quota-top"><span id="pQuotaTxt"></span></div><div class="bar" id="pBar" role="progressbar" aria-label="Sisa kuota pemesanan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="pBarFill"></span></div></div><span class="until" id="pUntil"></span></div>
+      <div class="price" id="heroPrice"><span class="now" id="pNow"></span><s id="pNormal"></s><span class="save" id="pSave"></span><span class="until" id="pUntil"></span></div>
       <div class="cta-row"><a class="btn" href="#pesan">Pesan sekarang</a><a class="btn ghost" href="#kisah">Lihat 12 kisahnya</a></div>
     </div>
     <div class="hero-img"><img src="/kal27/img/hero.jpg" alt="Visualisasi kalender meja Satu Kota, Dua Belas Kisah berdiri di dudukan kayu, dengan cover panorama Baitul Maqdis" width="1000" height="1000"><span class="vis">Visualisasi</span></div>
@@ -494,7 +488,6 @@ footer b{color:var(--ink)}
       <details><summary>Untuk usia berapa?</summary><p>Untuk semua usia. Renungan, pertanyaan, dan fun fact di setiap kartu bisa dibaca dan didiskusikan bersama.</p></details>
       <details><summary>Apa saja yang ada di setiap kartu?</summary><p>Satu elemen ilustrasi die-cut, grid kalender dengan libur nasional, satu nilai dengan ayat atau hadits, satu renungan, satu pertanyaan obrolan keluarga, dan satu fun fact.</p></details>
       <details><summary>Siapa yang memeriksa isi kalender?</summary><p>Kutipan ayat, hadits, dan fakta sejarah diperiksa oleh Ustadz Edgar Hamas.</p></details>
-      <details><summary>Berapa kuota pemesanan?</summary><p id="faqKuota"></p></details>
       <details><summary>Bagaimana cara membayar?</summary><p>Setelah menekan "Buat pesanan", halaman pembayaran menampilkan total, rekening BSI 7332610133 a.n. Yayasan Saladin Peradaban Berilmu, dan QRIS. Transfer setelah admin membalas dengan total termasuk ongkos kirim.</p></details>
     </div>
   </section>
@@ -719,7 +712,6 @@ $("adminTxt").textContent=adminDisp;
 $("adminTxt").href=`https://wa.me/${CONFIG.adminWA}`;
 $("adminAsk").textContent=`Chat admin di WhatsApp ${adminDisp}`;
 $("adminAsk").href=`https://wa.me/${CONFIG.adminWA}?text=${encodeURIComponent("Assalamu'alaikum, saya ingin bertanya tentang kalender Satu Kota, Dua Belas Kisah 2027.")}`;
-$("faqKuota").textContent=`Pemesanan dibatasi ${CONFIG.kuota} kalender per gelombang. Sisa kuota ditampilkan di bagian atas halaman, dan pesanan tercatat setelah admin mengonfirmasi lewat WhatsApp.`;
 renderOrder();
 if(CONFIG.hargaSatuan){
   $("pNow").textContent=rupiah(CONFIG.hargaSatuan);
@@ -774,8 +766,8 @@ $("form").addEventListener("submit",e=>{
     mengirim=true; $("loader").hidden=false;
     $("submitBtn").disabled=true; $("submitBtn").textContent="Menyimpan pesanan…";
     kirimServer({type:"order",web:$("web").value,...d}).then(j=>{
-      if(j.ok){d.kode=j.kode; if(typeof j.sisa==="number")tampilKuota(j.sisa); tampilBayar(d,true)}
-      else{$("err").textContent=j.error||"Pesanan belum tersimpan.";$("err").hidden=false; if(typeof j.sisa==="number")tampilKuota(j.sisa)}
+      if(j.ok){d.kode=j.kode; tampilBayar(d,true)}
+      else{$("err").textContent=j.error||"Pesanan belum tersimpan.";$("err").hidden=false;}
     }).catch(()=>{d.kode=kodeLokal(); tampilBayar(d,false)})
       .finally(()=>{mengirim=false;$("loader").hidden=true;$("submitBtn").disabled=false;$("submitBtn").textContent="Buat pesanan"});
   }else{d.kode=kodeLokal(); tampilBayar(d,false)}
@@ -837,14 +829,6 @@ async function unggahBukti(kode,wa,f,st){
     st.textContent="Bukti terkirim. Admin akan memverifikasi pembayaran Anda."; st.className="ok"; return true;
   }catch(e){st.textContent="Gagal mengirim. Coba lagi, atau kirim bukti lewat WhatsApp ke admin.";return false}
 }
-function tampilKuota(sisa){
-  const s=Math.max(0,Math.min(CONFIG.kuota,sisa)), pct=Math.round(s/CONFIG.kuota*100);
-  $("pQuotaTxt").textContent=`Sisa kuota ${s} dari ${CONFIG.kuota} kalender`;
-  $("pBarFill").style.width=pct+"%";
-  $("pBar").setAttribute("aria-valuenow",pct);
-  $("pBar").classList.toggle("low",pct<=20);
-  $("pQuota").hidden=false;
-}
 function tutupForm(teks){
   $("form").hidden=true;$("sum").hidden=true;
   $("tutupNote").innerHTML=teks; $("tutupNote").hidden=false;
@@ -852,7 +836,6 @@ function tutupForm(teks){
 if(CONFIG.endpoint){
   fetch(CONFIG.endpoint).then(r=>r.json()).then(j=>{
     if(!j.ok)return;
-    tampilKuota(j.sisa);
     if(j.tutup)tutupForm(`<b>Pemesanan sedang ditutup.</b> Terima kasih atas antusiasmenya. Hubungi admin lewat WhatsApp untuk info pemesanan berikutnya.`);
     else if(j.sisa<=0)tutupForm(`<b>Kuota pemesanan sudah habis.</b> Terima kasih atas antusiasmenya. Hubungi admin lewat WhatsApp untuk info stok.`);
   }).catch(()=>{});
