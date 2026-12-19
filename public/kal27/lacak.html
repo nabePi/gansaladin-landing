@@ -157,10 +157,10 @@ footer b{color:var(--ink)}
 <script>
 /* ===== Ubah di sini ===== */
 const CONFIG={
-  endpoint:"https://script.google.com/macros/s/AKfycbz41tgr_bFUdSHj7KZEic84mFLcZQ-HDBgkeYy9CtDoMXyBhfpGOVMLVgu2L7ANymyTfg/exec",                                  // URL Web App Apps Script "Cek Pesanan" (berakhiran /exec). Kosong = mode contoh
+  endpoint:"https://script.google.com/macros/s/AKfycbyrs--_3wd-H0JzEYQ5QBqg7aj0jX8X1Hv7jMwE3wHaol11E6EmfDmPnFen65okhQ-meA/exec",                                  // URL Web App Apps Script "Cek Pesanan" (berakhiran /exec). Kosong = mode contoh
   adminWA:"6281944233210",
-  lionUrl:"https://www.lionparcel.com/",        // halaman lacak Lion Parcel; ganti bila ada tautan langsung per resi
-  lionUrlResi:false                             // true bila lionUrl bisa diberi resi di ujungnya, mis. ".../track?q="
+  lionUrl:"https://lionparcel.com/track/stt?q=", // tautan lacak langsung per resi (sudah dicek)
+  lionUrlResi:true
 };
 /* ======================== */
 
@@ -174,7 +174,7 @@ $("adminLink").href=wa("Assalamu'alaikum admin, saya mau tanya soal pesanan kale
 const MOCK=[
  {kode:"KAL-012",nama:"Ri• Ap•••••",penerima:"",jumlah:2,cara:"kirim",kota:"Kota Bekasi",status:"dikirim",tanggal:"28 Nov 2026",resi:"88LP1764084629944",
   lacak:{teks:"Paket sedang diantar kurir ke alamat penerima",lokasi:"Bekasi",waktu:"16 Des 2026, 08.10",diterima:false}},
- {kode:"KAL-020",nama:"Ri•• Sa••••",penerima:"Bu T••••",jumlah:1,cara:"kirim",kota:"Kota Bandung",status:"dikirim",tanggal:"29 Nov 2026",resi:"88LP1764084620001",lacak:null},
+ {kode:"KAL-020",nama:"Ri•• Sa••••",penerima:"Bu T••••",jumlah:1,cara:"kirim",kota:"Kota Bandung",status:"diterima",tanggal:"29 Nov 2026",resi:"88LP1764084620001",lacak:null},
  {kode:"KAL-041",nama:"Rin•• J",penerima:"",jumlah:1,cara:"ibf",kota:"",status:"dibayar",tanggal:"1 Des 2026",resi:""},
  {kode:"KAL-065",nama:"Ri•••• H•••",penerima:"",jumlah:3,cara:"kirim",kota:"Kab. Bogor",status:"baru",tanggal:"10 Des 2026",resi:""}
 ];
@@ -189,7 +189,7 @@ function mockCari(s){
 }
 
 /* --- teks status --- */
-const LABEL={baru:["Menunggu pembayaran",""],dibayar:["Sedang dikemas","go"],dikirim:["Dalam pengiriman","go"],diambil:["Sudah diambil","ok"],batal:["Dibatalkan","x"]};
+const LABEL={baru:["Menunggu pembayaran",""],dibayar:["Sedang dikemas","go"],dikirim:["Dalam pengiriman","go"],diterima:["Sudah diterima","ok"],diambil:["Sudah diambil","ok"],batal:["Dibatalkan","x"]};
 function langkah(o){
   if(o.cara==="ibf") return ["Pesanan masuk","Pembayaran diterima","Diambil di IBF"];
   return ["Pesanan masuk","Pembayaran diterima","Dikirim","Diterima"];
@@ -197,7 +197,8 @@ function langkah(o){
 function posisi(o){
   const diterima=o.lacak&&o.lacak.diterima;
   if(o.cara==="ibf") return {baru:0,dibayar:1,diambil:2,dikirim:1}[o.status]??0;
-  if(o.status==="dikirim") return diterima?3:2;
+  if(o.status==="diterima") return 4;
+  if(o.status==="dikirim") return diterima?4:2;
   return {baru:0,dibayar:1,diambil:3}[o.status]??0;
 }
 function pesan(o){
@@ -209,7 +210,7 @@ function pesan(o){
   }
   if(o.status==="baru") return "Kami belum menerima konfirmasi pembayaran. Kalau sudah transfer, kirim bukti ke admin supaya pesananmu segera diproses.";
   if(o.status==="dibayar") return "Pembayaran sudah kami terima. Kalendermu sedang dikemas dan nomor resi akan muncul di sini setelah paket diserahkan ke kurir.";
-  if(o.status==="dikirim"&&o.lacak&&o.lacak.diterima) return "Paket sudah diterima. Semoga setiap kisahnya menemani tahunmu.";
+  if(o.status==="diterima"||(o.status==="dikirim"&&o.lacak&&o.lacak.diterima)) return "Paket sudah diterima. Semoga setiap kisahnya menemani tahunmu.";
   if(o.status==="dikirim") return "Paketmu sudah diserahkan ke Lion Parcel. Klik nomor resi untuk melihat perjalanannya.";
   return "";
 }
